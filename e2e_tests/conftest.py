@@ -41,7 +41,7 @@ class SiteClient:
     """
 
     MAX_CONSECUTIVE_FAILURES = 3
-    MIN_GAP = 0.3
+    MIN_GAP = 1.0
 
     def __init__(self, base_url: str):
         self.base = base_url.rstrip("/")
