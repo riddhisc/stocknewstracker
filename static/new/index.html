@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Stock News Tracker</title>
+<meta name="description" content="Search any Indian stock or index and get only its recent news.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5a623'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23141210'%3EIN%3C/text%3E%3C/svg%3E">
+<script>
+try{var t=JSON.parse(localStorage.getItem('snt-theme')||'null')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t)}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=dark]{--bg:#141210;--surface:#1d1a17;--border:#2f2a24;--text:#f3ece0;--muted:#b8ad9b;--btn:#f5a623;--onbtn:#141210;--acc:#f5a623;--accl:#f5a623;--outline:#4a4238;--ph:#8d8372;--glow:rgba(245,166,35,.14);--searchb:#f5a623;--stripe:#f3ece0;--t-markets:#f5a623;--t-markets-bg:rgba(245,166,35,.14);--t-company:#5ec8b8;--t-company-bg:rgba(94,200,184,.14);--t-earnings:#ff9f80;--t-earnings-bg:rgba(255,159,128,.14);--t-policy:#c3b1ff;--t-policy-bg:rgba(195,177,255,.14);--skel:#26221d}
+:root[data-theme=light]{--bg:#faf6ec;--surface:#fffdf8;--border:#e6dcc6;--text:#1c1710;--muted:#5f5646;--btn:#f5a623;--onbtn:#1c1710;--acc:#9a5200;--accl:#b85f00;--outline:#cdbf9f;--ph:#7a705f;--glow:rgba(245,166,35,.25);--searchb:#e09100;--stripe:#ffffff;--t-markets:#8a5200;--t-markets-bg:rgba(245,166,35,.18);--t-company:#0f6b5e;--t-company-bg:rgba(15,107,94,.12);--t-earnings:#b23a14;--t-earnings-bg:rgba(178,58,20,.10);--t-policy:#5a3fb0;--t-policy-bg:rgba(90,63,176,.10);--skel:#efe7d4}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stripe{display:flex;height:4px}.stripe i{flex:1}.stripe i:nth-child(1){background:#ff9933}.stripe i:nth-child(2){background:var(--stripe)}.stripe i:nth-child(3){background:#138808}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header .wrap{height:56px;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.navbtn{padding:10px 14px;font-size:14px;font-weight:500;background:none;border:0;border-radius:8px}
+.navbtn:hover{text-decoration:underline}
+.themebtn{height:36px;margin-left:8px;padding:0 14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--outline);border-radius:18px}
+.hero{display:flex;flex-direction:column;align-items:center;gap:22px;padding:4px 24px 40px;text-align:center}
+.logo{width:56px;height:56px;border-radius:14px;background:var(--btn);color:var(--onbtn);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:21px}
+h1{margin:0;font-family:var(--serif);font-size:clamp(36px,6vw,64px);line-height:1.05;font-weight:700}
+h1 em{color:var(--accl);font-weight:600}
+.tag{margin:0;font-size:19px;color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--acc);text-transform:uppercase}
+.searchbox{width:100%;max-width:800px;display:flex;align-items:center;gap:10px;height:78px;padding:0 10px 0 26px;background:var(--surface);border:2px solid var(--searchb);border-radius:39px;box-shadow:0 0 0 7px var(--glow)}
+.searchbox svg{flex:none}
+.searchbox input{flex:1;min-width:0;height:60px;border:0;outline:0;background:transparent;font-size:22px;font-family:inherit;color:var(--text)}
+.searchbox input::placeholder{color:var(--ph)}
+.iconbtn{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--muted)}
+.iconbtn:hover{background:var(--border)}
+.go{flex:none;height:58px;padding:0 32px;font-size:18px;font-weight:700;color:var(--onbtn);background:var(--btn);border:0;border-radius:29px}
+.go:hover{filter:brightness(1.06)}
+.chips{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.lbl{font-size:14px;color:var(--muted);margin-right:4px}
+.mono{font-family:var(--mono)}
+.chip{height:38px;padding:0 18px;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--text);background:var(--surface);border:1px solid var(--outline);border-radius:19px}
+.chip:hover{border-color:var(--acc)}
+.chip.sm{height:32px;padding:0 14px;font-size:12px;background:transparent}
+.chip.hot{color:var(--acc);border-color:var(--acc);background:var(--glow)}
+.recent{display:inline-flex;align-items:center;height:34px;border:1px solid var(--outline);border-radius:17px;overflow:hidden}
+.recent button{height:100%;padding:0 10px 0 14px;font-family:var(--mono);font-size:13px;font-weight:500;background:none;border:0}
+.recent button+button{padding:0 12px 0 6px;color:var(--muted)}
+main{border-top:1px solid var(--border);padding:36px 0 64px}
+.row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h2{margin:2px 0 0;font-family:var(--serif);font-size:36px;line-height:1.15;font-weight:700}
+.stack{display:flex;flex-direction:column;gap:22px}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:26px;flex-wrap:wrap}
+.tab{height:44px;padding:0 22px;font-size:15px;font-weight:500;background:none;border:0;border-radius:22px;display:flex;align-items:center;gap:8px}
+.tab[aria-selected=true]{font-weight:700;background:var(--btn);color:var(--onbtn)}
+.finder{display:flex;align-items:center;gap:10px;height:52px;min-width:min(360px,100%);padding:0 18px;background:var(--surface);border:1px solid var(--outline);border-radius:26px}
+.finder input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px;font-family:inherit;color:var(--text)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+.story{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:12px}
+.story h3{margin:0;font-family:var(--serif);font-size:27px;line-height:1.28;font-weight:700}
+.story h3 a{color:var(--text)}
+.story p{margin:0;font-size:16px;line-height:1.6;color:var(--muted);max-width:900px}
+.story .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:4px;flex-wrap:wrap}
+.story .src{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.story .when{font-size:13px;color:var(--muted);margin-left:12px}
+.read{font-size:15px;font-weight:700}
+.pill{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+.p-markets{color:var(--t-markets);background:var(--t-markets-bg)}.p-company{color:var(--t-company);background:var(--t-company-bg)}.p-earnings{color:var(--t-earnings);background:var(--t-earnings-bg)}.p-policy{color:var(--t-policy);background:var(--t-policy-bg)}
+.skel{height:150px;border-radius:16px;background:var(--skel);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+.msg{padding:28px 30px;border:1px dashed var(--outline);border-radius:16px;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.btn2{height:46px;padding:0 24px;font-size:15px;font-weight:600;background:transparent;border:1px solid var(--outline);border-radius:23px}
+.btn2:hover{border-color:var(--acc)}
+.more{align-self:center}
+dialog{width:min(560px,92vw);max-height:84vh;padding:0;border:1px solid var(--outline);border-radius:18px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .dh{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border)}
+dialog .dh h2{font-size:26px;margin:0}
+dialog .db{padding:20px 24px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:60vh}
+dialog .df{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:10px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--border);font-size:14px}
+.kv:first-child{border-top:0}.kv span:first-child{color:var(--muted)}
+.hist{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--border)}
+.hist:first-child{border-top:0}
+.hist button.name{background:none;border:0;font-family:var(--mono);font-size:14px;padding:0}
+footer{padding:0 0 40px;text-align:center;font-size:13px;color:var(--muted)}
+@media(max-width:720px){.searchbox{height:64px;padding-left:18px}.searchbox input{font-size:17px;height:48px}.go{height:48px;padding:0 20px;font-size:16px}.iconbtn{width:36px;height:36px}.story{padding:20px}.story h3{font-size:22px}h2{font-size:28px}.row .finder{width:100%}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+ <div class="wrap">
+  <a class="navbtn" href="/results">Results</a>
+  <button class="navbtn" id="btnHistory" type="button">History</button>
+  <button class="navbtn" id="btnStatus" type="button">Status</button>
+  <button class="themebtn" id="theme" type="button" aria-label="Switch theme"><svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">Light</span></button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="logo" aria-hidden="true">IN</div>
+ <h1>Indian Stock <em>News</em> Tracker</h1>
+ <p class="tag">Search any stock or index. Get only its recent news.</p>
+ <label class="sr" for="q">Stock or index</label>
+ <div class="searchbox" role="search">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+  <input id="q" type="text" role="searchbox" autocomplete="off" enterkeyhint="search" placeholder="Search a stock or index, e.g. TCS, Reliance, Bank Nifty">
+  <button class="iconbtn" id="btnClear" type="button" aria-label="Clear search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="iconbtn" id="btnRefresh" type="button" aria-label="Refresh news"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button>
+  <button class="go" id="btnGo" type="button">Search</button>
+ </div>
+ <div class="chips" id="popular"><span class="lbl">Popular</span></div>
+ <div class="chips" id="recentRow" hidden><span class="eyebrow" style="color:var(--muted)">Recent</span><span id="recent" class="chips"></span></div>
+</section>
+
+<main>
+ <div class="wrap stack" id="view">
+  <div class="row">
+   <div><div class="eyebrow" id="eyebrow">On the desk</div><h2 id="title">Market headlines</h2><div id="sub" style="color:var(--muted);font-size:14px;margin-top:4px" hidden></div></div>
+   <a href="/results" id="resultsLink" style="font-size:15px;font-weight:700">See which companies report results this week &rarr;</a>
+   <button class="btn2" id="btnBack" type="button" hidden>&larr; Back to market headlines</button>
+  </div>
+  <div id="marketTools" class="stack">
+   <div class="row" style="align-items:center">
+    <div class="tabs" role="tablist" aria-label="Market headlines" id="tabs"></div>
+    <label class="finder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="finder" type="text" aria-label="Find another market" placeholder="Find another market"></label>
+   </div>
+   <div class="chips" style="justify-content:flex-start" id="others"><span class="eyebrow" style="color:var(--muted);margin-right:6px">Other markets</span></div>
+   <section class="panel" id="stocksPanel" hidden><div><div class="eyebrow">Trending stocks</div><div style="font-size:14px;color:var(--muted)">Most mentioned in today&rsquo;s news. Tap one to get only its news.</div></div><div class="chips" id="stocks" style="justify-content:flex-start"></div></section>
+  </div>
+  <div class="stack" id="list" aria-live="polite"></div>
+  <button class="btn2 more" id="btnMore" type="button" hidden>Load more headlines</button>
+ </div>
+</main>
+<footer>Headlines come from public news sources. Tap a story to read it on the publisher&rsquo;s site.</footer>
+
+<dialog id="dlgHistory" aria-labelledby="hTitle"><div class="dh"><h2 id="hTitle">Search History</h2><button class="iconbtn" data-close type="button" aria-label="Close history">&times;</button></div><div class="db" id="histBody"></div><div class="df"><button class="btn2" id="btnClearHist" type="button">Clear History</button><button class="btn2" data-close type="button">Close</button></div></dialog>
+<dialog id="dlgStatus" aria-labelledby="sTitle"><div class="dh"><h2 id="sTitle">Status</h2><button class="iconbtn" data-close type="button" aria-label="Close status">&times;</button></div><div class="db" id="statusBody"></div><div class="df"><span></span><button class="btn2" data-close type="button">Close</button></div></dialog>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const el=(t,a,...c)=>{const n=document.createElement(t);for(const[k,v]of Object.entries(a||{})){if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k.slice(0,2)==='on')n.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)n.setAttribute(k,v===true?'':v)}for(const x of c.flat()){if(x==null||x===false)continue;n.append(x.nodeType?x:document.createTextNode(String(x)))}return n};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- theme ---------- */
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function setTheme(t,save){document.documentElement.setAttribute('data-theme',t);if(save)store.set('snt-theme',t);$('#theme').setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');$('#themeLabel').textContent=t==='dark'?'Light':'Dark';$('#themeIcon').innerHTML=t==='dark'?SUN:MOON}
+setTheme(document.documentElement.getAttribute('data-theme')||'dark',false);
+$('#theme').addEventListener('click',()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true));
+
+/* ---------- data helpers ---------- */
+const pick=(o,ks)=>{for(const k of ks){const v=o&&o[k];if(v!=null&&v!=='')return v}return ''};
+const text=v=>{if(v&&typeof v==='object')v=v.name||v.title||'';return(new DOMParser().parseFromString(String(v),'text/html').body.textContent||'').replace(/\s+/g,' ').trim()};
+function toTs(v){
+ if(typeof v==='number')return v>1e12?v:(v>1e9?v*1000:0);
+ if(typeof v!=='string'||!v)return 0;
+ const m=v.match(/(\d+)\s*(m|min|mins|h|hr|hrs|d|day|days)\b.*ago/i);
+ if(m){const n=+m[1],u=m[2].toLowerCase();return Date.now()-n*(u[0]==='m'?6e4:u[0]==='h'?36e5:864e5)}
+ const p=Date.parse(v);return isNaN(p)?0:p;
+}
+function whenLabel(it){
+ const w=it.when;
+ if(typeof w==='string'&&/ago|yesterday|today|just now/i.test(w))return w;
+ if(!it.ts)return typeof w==='string'?w:'';
+ const d=Date.now()-it.ts;
+ if(d<0||d<36e5)return d<0?'':Math.max(1,Math.round(d/6e4))+'m ago';
+ if(d<864e5)return Math.round(d/36e5)+'h ago';
+ if(d<6048e5)return Math.round(d/864e5)+'d ago';
+ return new Date(it.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+function norm(it){
+ if(!it||typeof it!=='object')return null;
+ let link=String(pick(it,['link','url','href'])||'');if(!/^https?:\/\//i.test(link))link='';
+ const when=pick(it,['time_ago','age','relative_time','published','pubDate','published_at','date','timestamp','time']);
+ return{title:text(pick(it,['title','headline','name'])),link,source:text(pick(it,['source','publisher','site','provider'])),summary:text(pick(it,['summary','snippet','description','desc','excerpt'])),when,ts:toTs(when)};
+}
+const toItems=d=>{const a=Array.isArray(d)?d:(d&&(d.news||d.items||d.articles||d.results))||[];return a.map(norm).filter(x=>x&&x.title)};
+function merge(list){const seen=new Set(),out=[];for(const x of list){const k=x.title.toLowerCase().slice(0,60);if(!seen.has(k)){seen.add(k);out.push(x)}}return out.map((x,i)=>[x,i]).sort((a,b)=>(b[0].ts-a[0].ts)||(a[1]-b[1])).map(x=>x[0])}
+function topic(it){const s=it.title+' '+it.summary;if(/result|\bq[1-4]\b|profit|earnings|quarter/i.test(s))return['earnings','Earnings'];if(/\brbi\b|sebi|policy|government|\bgst\b|budget|regulat/i.test(s))return['policy','Policy'];if(/sensex|nifty|market|index|dalal|stocks?\b/i.test(s))return['markets','Markets'];return['company','Companies']}
+
+async function api(url,opts,timeout){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),timeout||50000);
+ try{const r=await fetch(url,Object.assign({signal:c.signal},opts||{}));if(!r.ok)throw new Error('The server answered '+r.status);return await r.json()}
+ catch(e){throw e.name==='AbortError'?new Error('The request took too long'):e}
+ finally{clearTimeout(t)}
+}
+const searchNews=(term,force)=>api('/search',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({stock:term,force_refresh:force?'true':'false'})}).then(toItems);
+const indexNews=i=>api('/api/news?index='+encodeURIComponent(i)).then(toItems);
+
+/* ---------- state ---------- */
+const TABS=[{id:'trending',label:'Trending now'},{id:'nifty',label:'Nifty 50'},{id:'banknifty',label:'Bank Nifty'},{id:'sensex',label:'Sensex'}];
+const LOAD={
+ nifty:()=>indexNews('NIFTY50'),
+ banknifty:f=>searchNews('BANK NIFTY',f),
+ sensex:f=>searchNews('SENSEX',f),
+ trending:async f=>{const r=await Promise.allSettled([indexNews('NIFTY50'),searchNews('SENSEX',f)]);const ok=r.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);if(!ok.length){const bad=r.find(x=>x.status==='rejected');throw new Error(bad?bad.reason.message:'No headlines came back')}return merge(ok).slice(0,30)}
+};
+const OTHERS=['Dow Jones','Nasdaq','FTSE 100','Nikkei 225','Hang Seng','Gift Nifty'];
+const POPULAR=['NIFTY 50','BANK NIFTY','RELIANCE','TCS','INFY','HDFCBANK'];
+const NAMES=[['HDFC BANK',/hdfc bank/i],['TCS',/\btcs\b|tata consultancy/i],['INFOSYS',/infosys|\binfy\b/i],['RELIANCE',/reliance/i],['ICICI BANK',/icici/i],['SBI',/\bsbi\b|state bank/i],['COAL INDIA',/coal india/i],['INDIGO',/indigo/i],['TATA MOTORS',/tata motors/i],['ADANI',/adani/i],['WIPRO',/wipro/i],['BAJAJ FINANCE',/bajaj fin/i],['AIRTEL',/airtel/i],['ITC',/\bITC\b/],['L&T',/\bL&T\b|larsen/i],['MARUTI',/maruti/i],['SUN PHARMA',/sun pharma/i]];
+const S={tab:'trending',mode:'market',term:'',items:[],visible:6,last:null};
+const cache=new Map();let token=0;
+const $list=$('#list');
+
+/* ---------- rendering ---------- */
+function story(it){
+ const [tk,tl]=topic(it),w=whenLabel(it);
+ const a=it.link?el('a',{href:it.link,target:'_blank',rel:'noopener noreferrer',text:it.title}):document.createTextNode(it.title);
+ return el('article',{class:'story'},el('span',{class:'pill p-'+tk,text:tl}),el('h3',{},a),it.summary?el('p',{text:it.summary}):null,
+  el('div',{class:'foot'},el('div',{},it.source?el('span',{class:'src',text:it.source}):null,w?el('span',{class:'when',text:w}):null),it.link?el('a',{class:'read',href:it.link,target:'_blank',rel:'noopener noreferrer','aria-label':'Read article: '+it.title,text:'Read article \u2192'}):null));
+}
+function skeleton(){$list.replaceChildren(...[1,2,3].map(()=>el('div',{class:'skel'})));$('#btnMore').hidden=true}
+function showError(msg,retry){$list.replaceChildren(el('div',{class:'msg'},el('strong',{text:'The headlines didn\u2019t load.'}),el('span',{text:msg}),el('button',{class:'btn2',type:'button',text:'Try again',onclick:retry})));$('#btnMore').hidden=true}
+function renderList(){
+ const items=S.items;
+ if(!items.length){$list.replaceChildren(el('div',{class:'msg'},el('strong',{text:S.mode==='search'?'No recent stories found for \u201c'+S.term+'\u201d.':'No headlines right now.'}),el('span',{text:'Try the full company name or the ticker, for example \u201cInfosys\u201d or \u201cINFY\u201d.'})));$('#btnMore').hidden=true;return}
+ $list.replaceChildren(...items.slice(0,S.visible).map(story));
+ $('#btnMore').hidden=items.length<=S.visible;
+}
+function renderStocks(){
+ const box=$('#stocks'),counts=NAMES.map(([n,re])=>[n,S.items.filter(i=>re.test(i.title+' '+i.summary)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,7);
+ box.replaceChildren(...counts.map(([n])=>el('button',{class:'chip hot',type:'button',text:n,onclick:()=>runSearch(n)})));
+ $('#stocksPanel').hidden=!(S.tab==='trending'&&S.mode==='market'&&counts.length);
+}
+function renderTabs(){
+ const t=$('#tabs');
+ t.replaceChildren(...TABS.map(x=>el('button',{class:'tab',role:'tab',type:'button','aria-selected':String(S.mode==='market'&&S.tab===x.id),text:x.label,onclick:()=>loadTab(x.id)})));
+}
+function renderRecent(){
+ const r=store.get('snt-recent',[]),row=$('#recentRow'),box=$('#recent');
+ row.hidden=!r.length;
+ box.replaceChildren(...r.map(n=>el('span',{class:'recent'},el('button',{type:'button',text:n,onclick:()=>runSearch(n)}),el('button',{type:'button','aria-label':'Remove '+n,text:'\u00d7',onclick:()=>{store.set('snt-recent',store.get('snt-recent',[]).filter(x=>x!==n));renderRecent()}}))));
+}
+function remember(term){const r=store.get('snt-recent',[]).filter(x=>x.toLowerCase()!==term.toLowerCase());r.unshift(term);store.set('snt-recent',r.slice(0,12));renderRecent()}
+function setMode(m,title,sub){
+ S.mode=m;
+ $('#marketTools').hidden=m!=='market';$('#btnBack').hidden=m==='market';$('#resultsLink').hidden=m!=='market';
+ $('#eyebrow').textContent=m==='market'?'On the desk':'Latest news';
+ $('#title').textContent=title;const s=$('#sub');s.hidden=!sub;s.textContent=sub||'';
+}
+
+/* ---------- actions ---------- */
+async function loadTab(id,force){
+ const my=++token;S.tab=id;S.visible=6;setMode('market','Market headlines');renderTabs();skeleton();
+ const c=cache.get(id);
+ try{
+  let items;
+  if(c&&!force&&Date.now()-c.at<3e5)items=c.items;
+  else{items=await LOAD[id](force);cache.set(id,{at:Date.now(),items})}
+  if(my!==token)return;S.items=items;renderList();renderStocks();
+ }catch(e){if(my!==token)return;showError(e.message,()=>loadTab(id,true));$('#stocksPanel').hidden=true}
+}
+async function runSearch(term,force,opts){
+ term=(term||'').trim();if(!term)return;
+ const my=++token;S.term=term;S.visible=6;S.last={term,opts};$('#q').value=term;
+ setMode('search',term,'Showing only recent stories about this search, newest first.');skeleton();$('#stocksPanel').hidden=true;
+ try{
+  const items=await((opts&&opts.loader)?opts.loader():searchNews(term,force));
+  if(my!==token)return;S.items=items;
+  if(!(opts&&opts.noRecent))remember(term);
+  $('#sub').textContent=items.length?'Showing '+items.length+' recent '+(items.length===1?'story':'stories')+', newest first.':'';
+  renderList();window.scrollTo({top:document.querySelector('main').offsetTop-20,behavior:'smooth'});
+ }catch(e){if(my!==token)return;showError(e.message,()=>runSearch(term,true,opts))}
+}
+const runOther=name=>runSearch(name,false,{noRecent:true,loader:name==='Dow Jones'?()=>indexNews('DOWJONES'):undefined});
+
+/* ---------- wiring ---------- */
+$('#btnGo').addEventListener('click',()=>runSearch($('#q').value));
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch($('#q').value)}});
+$('#btnClear').addEventListener('click',()=>{$('#q').value='';$('#q').focus();if(S.mode==='search')loadTab(S.tab)});
+$('#btnRefresh').addEventListener('click',()=>{if(S.mode==='search'&&S.last)runSearch(S.last.term,true,S.last.opts);else{cache.delete(S.tab);loadTab(S.tab,true)}});
+$('#btnBack').addEventListener('click',()=>loadTab(S.tab));
+$('#btnMore').addEventListener('click',()=>{S.visible+=6;renderList()});
+$('#finder').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=e.target.value.trim();if(v){runOther(v);e.target.value=''}}});
+$('#popular').append(...POPULAR.map(n=>el('button',{class:'chip',type:'button',text:n,onclick:()=>runSearch(n)})));
+$('#others').append(...OTHERS.map(n=>el('button',{class:'chip sm',type:'button',text:n,onclick:()=>runOther(n)})));
+
+/* dialogs */
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)d.close()});d.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>d.close()))});
+function openHistory(){
+ const body=$('#histBody'),r=store.get('snt-recent',[]);
+ body.replaceChildren(...(r.length?r.map(n=>el('div',{class:'hist'},el('button',{class:'name',type:'button',text:n,onclick:()=>{$('#dlgHistory').close();runSearch(n)}}))):[el('p',{style:'margin:0;color:var(--muted)',text:'No search history found.'})]));
+ $('#btnClearHist').hidden=!r.length;$('#dlgHistory').showModal();
+}
+$('#btnHistory').addEventListener('click',openHistory);
+$('#btnClearHist').addEventListener('click',()=>{store.set('snt-recent',[]);renderRecent();openHistory()});
+$('#btnStatus').addEventListener('click',async()=>{
+ const body=$('#statusBody');body.replaceChildren(el('p',{style:'margin:0;color:var(--muted)',text:'Checking\u2026'}));$('#dlgStatus').showModal();
+ for(const u of['/api/health','/health','/api/status']){
+  try{const d=await api(u,null,15000);const rows=Object.entries(d&&typeof d==='object'?d:{status:d}).map(([k,v])=>el('div',{class:'kv'},el('span',{text:k}),el('span',{text:typeof v==='object'?JSON.stringify(v):String(v)})));body.replaceChildren(...rows);return}catch(e){}
+ }
+ body.replaceChildren(el('p',{style:'margin:0;color:var(--muted)',text:'The app is running, but it does not publish a status page.'}));
+});
+
+/* start */
+renderRecent();renderTabs();
+const q=new URLSearchParams(location.search).get('q');
+if(q)runSearch(q);else loadTab('trending');
+})();
+</script>
+</body>
+</html>
