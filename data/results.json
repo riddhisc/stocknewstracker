@@ -101,7 +101,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/RELIANCE.NS/",
     "links": {
@@ -115,29 +115,25 @@
         "period_end": "2026-03-31",
         "period": "FY26",
         "revenue": 10572190000000.0,
-        "net_profit": 807750000000.0,
-        "eps": 59.69
+        "net_profit": 807750000000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
         "revenue": 9646930000000.0,
-        "net_profit": 696480000000.0,
-        "eps": 51.47
+        "net_profit": 696480000000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
         "revenue": 9010640000000.0,
-        "net_profit": 696210000000.0,
-        "eps": 51.45
+        "net_profit": 696210000000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
         "revenue": 8778350000000.0,
-        "net_profit": 667020000000.0,
-        "eps": 49.295
+        "net_profit": 667020000000.0
       }
     ],
     "annual_count": 4,
@@ -243,7 +239,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/KPIGREEN.NS/",
     "links": {
@@ -256,28 +252,24 @@
       {
         "period_end": "2026-03-31",
         "period": "FY26",
-        "eps": 24.04,
         "net_profit": 4761305000.0,
         "revenue": 26959099000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
-        "eps": 16.09,
         "net_profit": 3195771000.0,
         "revenue": 17354535000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
-        "eps": 9.41,
         "net_profit": 1616568000.0,
         "revenue": 10239001000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
-        "eps": 6.5,
         "net_profit": 1096279000.0,
         "revenue": 6437863000.0
       }
@@ -359,7 +351,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/TCS.NS/",
     "links": {
@@ -373,28 +365,24 @@
         "period_end": "2026-03-31",
         "period": "FY26",
         "revenue": 2670210000000.0,
-        "eps": 136.01,
         "net_profit": 492100000000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
         "revenue": 2553240000000.0,
-        "eps": 134.19,
         "net_profit": 485530000000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
         "revenue": 2408930000000.0,
-        "eps": 125.88,
         "net_profit": 459080000000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
         "revenue": 2254580000000.0,
-        "eps": 115.19,
         "net_profit": 421470000000.0
       }
     ],
@@ -436,7 +424,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/HDFCBANK.NS/",
     "links": {
@@ -449,28 +437,24 @@
       {
         "period_end": "2026-03-31",
         "period": "FY26",
-        "eps": 45.75,
         "revenue": 2495617500000.0,
         "net_profit": 704793400000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
-        "eps": 44.82,
         "revenue": 2371508200000.0,
         "net_profit": 673508300000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
-        "eps": 44.16,
         "revenue": 1986934300000.0,
         "net_profit": 622656600000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
-        "eps": 88.68,
         "revenue": 1205375000000.0,
         "net_profit": 495446900000.0
       }
@@ -578,7 +562,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/INFY.NS/",
     "links": {
@@ -591,28 +575,24 @@
       {
         "period_end": "2026-03-31",
         "period": "FY26",
-        "eps": 0.8,
         "revenue": 20158000000.0,
         "net_profit": 3313000000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
-        "eps": 0.76,
         "revenue": 19277000000.0,
         "net_profit": 3158000000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
-        "eps": 0.76,
         "revenue": 18562000000.0,
         "net_profit": 3167000000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
-        "eps": 0.71,
         "revenue": 18212000000.0,
         "net_profit": 2981000000.0
       }
@@ -720,7 +700,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/ICICIBANK.NS/",
     "links": {
@@ -733,28 +713,24 @@
       {
         "period_end": "2026-03-31",
         "period": "FY26",
-        "eps": 74.77,
         "revenue": 2234071181000.0,
         "net_profit": 542077028000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
-        "eps": 71.14,
         "revenue": 2047152637000.0,
         "net_profit": 510291955000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
-        "eps": 61.96,
         "revenue": 1612101952000.0,
         "net_profit": 442563735000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
-        "eps": 47.84,
         "revenue": 1355811552000.0,
         "net_profit": 340366408000.0
       }
@@ -862,7 +838,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/SBIN.NS/",
     "links": {
@@ -875,28 +851,24 @@
       {
         "period_end": "2026-03-31",
         "period": "FY26",
-        "eps": 91.16,
         "net_profit": 832987824000.0,
         "revenue": 2602451277000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
-        "eps": 86.91,
         "net_profit": 775613371000.0,
         "revenue": 2458691264000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
-        "eps": 75.17,
         "net_profit": 670846661000.0,
         "revenue": 2269138245000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
-        "eps": 62.35,
         "net_profit": 556481728000.0,
         "revenue": 1921097254000.0
       }
@@ -978,7 +950,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/BHARTIARTL.NS/",
     "links": {
@@ -992,28 +964,24 @@
         "period_end": "2026-03-31",
         "period": "FY26",
         "net_profit": 266952000000.0,
-        "eps": 44.37,
         "revenue": 2109728000000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
         "net_profit": 335561000000.0,
-        "eps": 56.04,
         "revenue": 1729852000000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
         "net_profit": 74670000000.0,
-        "eps": 12.8,
         "revenue": 1499824000000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
         "net_profit": 83459000000.0,
-        "eps": 14.57,
         "revenue": 1391448000000.0
       }
     ],
@@ -1107,7 +1075,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/LT.NS/",
     "links": {
@@ -1120,28 +1088,24 @@
       {
         "period_end": "2026-03-31",
         "period": "FY26",
-        "eps": 116.88,
         "revenue": 2842251900000.0,
         "net_profit": 160839900000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
-        "eps": 109.28,
         "revenue": 2542086500000.0,
         "net_profit": 150371100000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
-        "eps": 93.88,
         "revenue": 2191156900000.0,
         "net_profit": 130591100000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
-        "eps": 74.45,
         "revenue": 1816614200000.0,
         "net_profit": 104707200000.0
       }
@@ -1249,7 +1213,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/ITC.NS/",
     "links": {
@@ -1263,29 +1227,25 @@
         "period_end": "2026-03-31",
         "period": "FY26",
         "revenue": 782132800000.0,
-        "net_profit": 206894700000.0,
-        "eps": 16.51
+        "net_profit": 206894700000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
         "revenue": 746533200000.0,
-        "net_profit": 347466300000.0,
-        "eps": 27.75
+        "net_profit": 347466300000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
         "revenue": 673910400000.0,
-        "net_profit": 204587800000.0,
-        "eps": 16.38
+        "net_profit": 204587800000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
         "revenue": 702452200000.0,
-        "net_profit": 191916600000.0,
-        "eps": 15.46
+        "net_profit": 191916600000.0
       }
     ],
     "annual_count": 4,
@@ -1391,7 +1351,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/HINDUNILVR.NS/",
     "links": {
@@ -1405,28 +1365,24 @@
         "period_end": "2026-03-31",
         "period": "FY26",
         "revenue": 637630000000.0,
-        "eps": 64.0,
         "net_profit": 150400000000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
         "revenue": 605730000000.0,
-        "eps": 45.32,
         "net_profit": 106490000000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
         "revenue": 609660000000.0,
-        "eps": 43.74,
         "net_profit": 102770000000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
         "revenue": 595490000000.0,
-        "eps": 43.07,
         "net_profit": 101200000000.0
       }
     ],
@@ -1520,7 +1476,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-01T23:31:16+05:30",
+    "updated_at": "2026-12-03T04:49:16+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/AFFLE.NS/",
     "links": {
@@ -1534,28 +1490,24 @@
         "period_end": "2026-03-31",
         "period": "FY26",
         "revenue": 27086100000.0,
-        "eps": 32.32,
         "net_profit": 4548510000.0
       },
       {
         "period_end": "2025-03-31",
         "period": "FY25",
         "revenue": 22654990000.0,
-        "eps": 27.19,
         "net_profit": 3818690000.0
       },
       {
         "period_end": "2024-03-31",
         "period": "FY24",
         "revenue": 18420780000.0,
-        "eps": 21.91,
         "net_profit": 2972690000.0
       },
       {
         "period_end": "2023-03-31",
         "period": "FY23",
         "revenue": 14334440000.0,
-        "eps": 18.363916,
         "net_profit": 2445890000.0
       }
     ],
