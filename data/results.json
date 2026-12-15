@@ -101,7 +101,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/RELIANCE.NS/",
     "links": {
@@ -235,7 +235,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/KPIGREEN.NS/",
     "links": {
@@ -343,7 +343,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/TCS.NS/",
     "links": {
@@ -412,7 +412,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/HDFCBANK.NS/",
     "links": {
@@ -451,7 +451,7 @@
       "date": "2027-01-13",
       "period": "Q3 FY27",
       "source_url": "https://finance.yahoo.com/quote/INFY.NS/",
-      "status": "estimated"
+      "status": "confirmed"
     },
     "quarters": [
       {
@@ -546,13 +546,14 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/INFY.NS/",
     "links": {
       "yahoo": "https://finance.yahoo.com/quote/INFY.NS/",
       "nse": "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
-      "screener": "https://www.screener.in/company/INFY/consolidated/"
+      "screener": "https://www.screener.in/company/INFY/consolidated/",
+      "nse_calendar": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar"
     },
     "unit": "as reported by Yahoo Finance for the .NS ticker; not converted",
     "annual": [
@@ -680,7 +681,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/ICICIBANK.NS/",
     "links": {
@@ -814,7 +815,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/SBIN.NS/",
     "links": {
@@ -922,7 +923,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/BHARTIARTL.NS/",
     "links": {
@@ -1043,7 +1044,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/LT.NS/",
     "links": {
@@ -1177,7 +1178,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/ITC.NS/",
     "links": {
@@ -1311,7 +1312,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/HINDUNILVR.NS/",
     "links": {
@@ -1432,7 +1433,7 @@
         "eps_yoy_pct": null
       }
     ],
-    "updated_at": "2026-12-14T21:47:44+05:30",
+    "updated_at": "2026-12-16T02:21:05+05:30",
     "stale": false,
     "source_url": "https://finance.yahoo.com/quote/AFFLE.NS/",
     "links": {
